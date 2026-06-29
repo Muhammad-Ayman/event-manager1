@@ -1,0 +1,461 @@
+/* ====================================================
+   Event Manager – main.css
+   Clean, professional UI for organiser and attendee pages
+   ==================================================== */
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --organiser-color: #5b4fcf;
+    --organiser-light: #ede9ff;
+    --attendee-color: #0e7c5b;
+    --attendee-light: #d9f4ec;
+    --danger: #d93025;
+    --danger-light: #fdecea;
+    --success-color: #1a7c3a;
+    --success-light: #e6f6ec;
+    --info-light: #e8f3fc;
+    --text: #1a1a2e;
+    --text-muted: #5a5a72;
+    --border: #dde0e8;
+    --bg: #f7f8fc;
+    --white: #ffffff;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.11);
+    font-size: 16px;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* ---------- Page Wrapper ---------- */
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    width: 100%;
+}
+
+.center-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1.5rem;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    padding: 1.5rem 2rem;
+    background: var(--white);
+    border-bottom: 2px solid var(--border);
+    box-shadow: var(--shadow);
+}
+
+.header-content { max-width: 1100px; margin: 0 auto; }
+
+.organiser-header { border-bottom-color: var(--organiser-color); }
+.attendee-header  { border-bottom-color: var(--attendee-color); }
+.home-header      { border-bottom-color: transparent; background: linear-gradient(135deg, #5b4fcf 0%, #0e7c5b 100%); }
+
+.home-header .site-title { color: var(--white); font-size: 2rem; }
+.home-header .site-tagline { color: rgba(255,255,255,0.85); font-size: 1.05rem; margin-top: 0.25rem; }
+
+.logo-area { display: flex; align-items: center; gap: 0.75rem; }
+.logo-icon { font-size: 2rem; }
+
+.header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+
+.header-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.page-title  { font-size: 1.65rem; font-weight: 700; margin-bottom: 0.25rem; }
+.page-subtitle, .site-subtitle { color: var(--text-muted); font-size: 0.95rem; }
+
+.site-branding { margin-top: 0.5rem; }
+.site-name { font-size: 1.25rem; font-weight: 700; color: var(--attendee-color); }
+.site-desc { color: var(--text-muted); font-size: 0.95rem; }
+
+/* ---------- Role Badge ---------- */
+.role-badge {
+    display: inline-block;
+    padding: 0.2rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+.organiser-badge { background: var(--organiser-light); color: var(--organiser-color); }
+.attendee-badge  { background: var(--attendee-light); color: var(--attendee-color); }
+
+/* ---------- Back Link ---------- */
+.back-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.15s;
+}
+.back-link:hover { color: var(--text); }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.25rem;
+    border-radius: var(--radius);
+    border: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: filter 0.15s, transform 0.1s;
+}
+.btn:hover { filter: brightness(0.93); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+
+.btn-primary   { background: var(--organiser-color); color: #fff; }
+.btn-secondary { background: #e8e8f0; color: var(--text); }
+.btn-success   { background: var(--success-color); color: #fff; }
+.btn-danger    { background: var(--danger); color: #fff; }
+.btn-sm        { padding: 0.35rem 0.85rem; font-size: 0.82rem; }
+
+.attendee-header ~ .main-content .btn-primary,
+.attendee-header + * .btn-primary {
+    background: var(--attendee-color);
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+    padding: 0.9rem 1.2rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+.alert-error   { background: var(--danger-light); color: var(--danger); border-left: 4px solid var(--danger); }
+.alert-success { background: var(--success-light); color: var(--success-color); border-left: 4px solid var(--success-color); }
+.alert-info    { background: var(--info-light); color: #1565c0; border-left: 4px solid #1565c0; }
+
+/* ---------- Section Headings ---------- */
+.section-heading {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--border);
+}
+.published-heading { border-bottom-color: var(--attendee-color); }
+.draft-heading     { border-bottom-color: var(--organiser-color); }
+
+.events-section { margin-bottom: 2.5rem; }
+
+.empty-state {
+    color: var(--text-muted);
+    font-style: italic;
+    padding: 1rem 0;
+}
+
+/* ---------- Events Table (Organiser) ---------- */
+.events-table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.events-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    font-size: 0.9rem;
+}
+
+.events-table thead {
+    background: var(--bg);
+    border-bottom: 2px solid var(--border);
+}
+
+.events-table th {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+
+.events-table td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.events-table tbody tr:last-child td { border-bottom: none; }
+.events-table tbody tr:hover { background: #fafbff; }
+
+.ticket-info { line-height: 1.4; }
+.ticket-info small { color: var(--text-muted); font-size: 0.8rem; }
+
+.share-link {
+    font-size: 0.8rem;
+    color: var(--attendee-color);
+    word-break: break-all;
+}
+
+.action-cell { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+/* ---------- Event Cards (Attendee Home) ---------- */
+.event-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+
+.event-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    color: var(--text);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s, transform 0.15s;
+    border: 1px solid var(--border);
+}
+.event-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.event-card-date {
+    background: var(--attendee-color);
+    color: #fff;
+    padding: 0.7rem 1rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.event-card-body { padding: 1rem; flex: 1; display: flex; flex-direction: column; }
+
+.event-card-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; }
+.event-card-desc  { color: var(--text-muted); font-size: 0.88rem; flex: 1; margin-bottom: 0.75rem; }
+
+.event-card-footer { display: flex; justify-content: space-between; align-items: center; }
+.ticket-pill { background: var(--attendee-light); color: var(--attendee-color); border-radius: 999px; padding: 0.2rem 0.65rem; font-size: 0.8rem; font-weight: 600; }
+.view-link { color: var(--attendee-color); font-size: 0.85rem; font-weight: 600; }
+
+/* ---------- Attendee Event Detail ---------- */
+.event-detail-section { background: var(--white); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); margin-bottom: 1.5rem; }
+.event-detail-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.4rem; }
+.event-detail-date { color: var(--attendee-color); font-weight: 600; margin-bottom: 0.75rem; }
+.event-detail-desc { color: var(--text-muted); margin-bottom: 1.25rem; }
+
+.ticket-availability { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.ticket-type {
+    flex: 1;
+    min-width: 160px;
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    border: 1px solid var(--border);
+}
+.ticket-label { font-weight: 600; font-size: 0.9rem; }
+.ticket-price { font-size: 1.15rem; font-weight: 700; color: var(--attendee-color); }
+.ticket-avail { font-size: 0.82rem; color: var(--success-color); font-weight: 500; }
+.ticket-avail.sold-out { color: var(--danger); }
+
+/* ---------- Booking Section ---------- */
+.booking-section { background: var(--white); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+.booking-heading { font-size: 1.1rem; font-weight: 700; margin-bottom: 1rem; }
+
+.sold-out-label { color: var(--danger); font-style: italic; font-size: 0.9rem; margin-top: 0.3rem; }
+
+/* ---------- Forms ---------- */
+.form-content { max-width: 640px; }
+
+.event-form { background: var(--white); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow); }
+
+.form-group { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 1.25rem; }
+.form-group label { font-weight: 600; font-size: 0.9rem; }
+.required { color: var(--danger); }
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group input[type="datetime-local"],
+.form-group textarea {
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    width: 100%;
+    background: var(--bg);
+    color: var(--text);
+}
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--organiser-color);
+    box-shadow: 0 0 0 3px rgba(91,79,207,0.12);
+    background: var(--white);
+}
+
+.form-group small { color: var(--text-muted); font-size: 0.8rem; }
+
+.ticket-fieldset {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem 0.5rem;
+    margin-bottom: 1.25rem;
+}
+.ticket-fieldset legend {
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0 0.4rem;
+    color: var(--text-muted);
+}
+
+.ticket-row { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.ticket-row .form-group { flex: 1; min-width: 140px; }
+
+.form-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; align-items: center; flex-wrap: wrap; }
+
+/* ---------- Home Page Cards ---------- */
+.home-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    max-width: 700px;
+    width: 100%;
+}
+
+@media (max-width: 550px) { .home-cards { grid-template-columns: 1fr; } }
+
+.portal-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2.25rem 1.75rem;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    border: 2px solid transparent;
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+}
+.portal-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(0,0,0,0.13); }
+.organiser-card:hover { border-color: var(--organiser-color); }
+.attendee-card:hover  { border-color: var(--attendee-color); }
+
+.portal-icon { font-size: 2.5rem; }
+.portal-card h2 { font-size: 1.25rem; font-weight: 700; }
+.portal-card p { color: var(--text-muted); font-size: 0.92rem; }
+
+.portal-btn {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+.organiser-card .portal-btn { color: var(--organiser-color); }
+.attendee-card .portal-btn  { color: var(--attendee-color); }
+
+/* ---------- Error Page ---------- */
+.error-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 2.5rem 2rem;
+    box-shadow: var(--shadow-md);
+    text-align: center;
+    max-width: 480px;
+}
+.error-box h1 { font-size: 1.5rem; margin-bottom: 0.75rem; }
+.error-box p  { color: var(--text-muted); margin-bottom: 1.5rem; }
+
+/* ---------- Footer ---------- */
+.site-footer {
+    text-align: center;
+    padding: 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    background: var(--white);
+    margin-top: auto;
+}
+
+/* ---------- Booking Form (Attendee) – green accent ---------- */
+.booking-form input:focus,
+.booking-form textarea:focus {
+    border-color: var(--attendee-color);
+    box-shadow: 0 0 0 3px rgba(14,124,91,0.12);
+}
+
+.booking-form ~ .form-actions .btn-primary,
+.booking-section .btn-primary {
+    background: var(--attendee-color);
+}
+
+/* ---------- Auth Pages ---------- */
+.auth-page .main-content { padding-top: 2rem; }
+
+.auth-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 2rem;
+    box-shadow: var(--shadow-md);
+    width: 100%;
+    max-width: 420px;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+.auth-switch a { color: var(--organiser-color); font-weight: 600; text-decoration: none; }
+.auth-switch a:hover { text-decoration: underline; }
+
+.auth-hint {
+    margin-top: 1rem;
+    text-align: center;
+    color: var(--text-muted);
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.82rem;
+}
+
+.full-width { width: 100%; justify-content: center; }
+
+.header-top-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.user-greeting {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Settings | Event Manager</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+<div class="page-wrapper">
+    <header class="site-header organiser-header">
+        <div class="header-content">
+            <div class="header-top">
+                <a href="/organiser" class="back-link">← Organiser Home</a>
+                <span class="role-badge organiser-badge">Organiser</span>
+            </div>
+            <h1 class="page-title">Site Settings Page</h1>
+            <p class="page-subtitle">Update the name and description for your event site.</p>
+        </div>
+    </header>
+
+    <main class="main-content form-content">
+        <% if (error) { %>
+            <div class="alert alert-error"><%= error %></div>
+        <% } %>
+
+        <form action="/organiser/settings" method="POST" class="event-form" novalidate>
+            <div class="form-group">
+                <label for="site_name">Site Name <span class="required">*</span></label>
+                <input
+                    type="text"
+                    id="site_name"
+                    name="site_name"
+                    value="<%= settings ? settings.site_name : '' %>"
+                    placeholder="e.g. Stretch Yoga"
+                    required
+                    maxlength="120"
+                />
+                <small>The name displayed across your event pages.</small>
+            </div>
+
+            <div class="form-group">
+                <label for="site_description">Site Description <span class="required">*</span></label>
+                <textarea
+                    id="site_description"
+                    name="site_description"
+                    rows="3"
+                    placeholder="e.g. Yoga classes for all ages and abilities"
+                    required
+                    maxlength="500"
+                ><%= settings ? settings.site_description : '' %></textarea>
+                <small>A short description shown to attendees.</small>
+            </div>
+
+            <div class="form-actions">
+                <a href="/organiser" class="btn btn-secondary">← Back</a>
+                <button type="submit" class="btn btn-primary">💾 Save Settings</button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="site-footer">
+        <p>Event Manager &copy; 2026</p>
+    </footer>
+</div>
+
+<script>
+// Client-side validation
+document.querySelector('form').addEventListener('submit', function(e) {
+    const name = document.getElementById('site_name').value.trim();
+    const desc = document.getElementById('site_description').value.trim();
+    if (!name || !desc) {
+        e.preventDefault();
+        alert('Please fill in both fields before saving.');
+    }
+});
+</script>
+</body>
+</html>

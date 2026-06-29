@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Event | Event Manager</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+<div class="page-wrapper">
+    <header class="site-header organiser-header">
+        <div class="header-content">
+            <div class="header-top">
+                <a href="/organiser" class="back-link">← Organiser Home</a>
+                <span class="role-badge organiser-badge">Organiser</span>
+            </div>
+            <h1 class="page-title">Organiser Edit Event Page</h1>
+            <p class="page-subtitle">
+                Created: <%= event.created_at ? event.created_at.slice(0,16) : 'Unknown' %>
+                &nbsp;·&nbsp;
+                Last modified: <%= event.last_modified ? event.last_modified.slice(0,16) : 'Never' %>
+            </p>
+        </div>
+    </header>
+
+    <main class="main-content form-content">
+        <% if (error) { %>
+            <div class="alert alert-error"><%= error %></div>
+        <% } %>
+
+        <form action="/organiser/edit/<%= event.event_id %>" method="POST" class="event-form" novalidate>
+
+            <div class="form-group">
+                <label for="title">Event Title <span class="required">*</span></label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    value="<%= event.title %>"
+                    placeholder="e.g. Morning Flow Yoga"
+                    required
+                    maxlength="200"
+                />
+            </div>
+
+            <div class="form-group">
+                <label for="description">Event Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="4"
+                    placeholder="Describe the event for attendees..."
+                ><%= event.description %></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="event_date">Event Date & Time</label>
+                <input
+                    type="datetime-local"
+                    id="event_date"
+                    name="event_date"
+                    value="<%= event.event_date ? event.event_date.replace(' ', 'T') : '' %>"
+                />
+            </div>
+
+            <fieldset class="ticket-fieldset">
+                <legend>Full-Price Tickets</legend>
+                <div class="ticket-row">
+                    <div class="form-group">
+                        <label for="full_price_tickets">Number of Tickets</label>
+                        <input
+                            type="number"
+                            id="full_price_tickets"
+                            name="full_price_tickets"
+                            value="<%= event.full_price_tickets %>"
+                            min="0"
+                            step="1"
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="full_price_amount">Price (£)</label>
+                        <input
+                            type="number"
+                            id="full_price_amount"
+                            name="full_price_amount"
+                            value="<%= event.full_price_amount.toFixed(2) %>"
+                            min="0"
+                            step="0.01"
+                        />
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="ticket-fieldset">
+                <legend>Concession Tickets</legend>
+                <div class="ticket-row">
+                    <div class="form-group">
+                        <label for="concession_tickets">Number of Tickets</label>
+                        <input
+                            type="number"
+                            id="concession_tickets"
+                            name="concession_tickets"
+                            value="<%= event.concession_tickets %>"
+                            min="0"
+                            step="1"
+                        />
+                    </div>
+                    <div class="form-group">
+                        <label for="concession_amount">Price (£)</label>
+                        <input
+                            type="number"
+                            id="concession_amount"
+                            name="concession_amount"
+                            value="<%= event.concession_amount.toFixed(2) %>"
+                            min="0"
+                            step="0.01"
+                        />
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="form-actions">
+                <a href="/organiser" class="btn btn-secondary">← Back</a>
+                <button type="submit" class="btn btn-primary">💾 Save Changes</button>
+            </div>
+        </form>
+    </main>
+
+    <footer class="site-footer">
+        <p>Event Manager &copy; 2026</p>
+    </footer>
+</div>
+
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+    const title = document.getElementById('title').value.trim();
+    if (!title) {
+        e.preventDefault();
+        alert('Event title is required.');
+    }
+});
+</script>
+</body>
+</html>

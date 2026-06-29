@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Manager – Home</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+<div class="page-wrapper">
+    <header class="site-header home-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <span class="logo-icon">🎟️</span>
+                <h1 class="site-title"><%= settings ? settings.site_name : 'Event Manager' %></h1>
+            </div>
+            <p class="site-tagline"><%= settings ? settings.site_description : '' %></p>
+        </div>
+    </header>
+
+    <main class="main-content center-content">
+        <div class="home-cards">
+            <a href="/organiser" class="portal-card organiser-card">
+                <span class="portal-icon">🗓️</span>
+                <h2>Organiser</h2>
+                <p>Create and manage events, publish them and review bookings.</p>
+                <span class="portal-btn">Go to Organiser →</span>
+            </a>
+            <a href="/attendee" class="portal-card attendee-card">
+                <span class="portal-icon">🎫</span>
+                <h2>Attendee</h2>
+                <p>Browse upcoming events and book your tickets.</p>
+                <span class="portal-btn">Browse Events →</span>
+            </a>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Event Manager &copy; 2026</p>
+    </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= event.title %> | Event Manager</title>
+    <link rel="stylesheet" href="/main.css">
+</head>
+<body>
+<div class="page-wrapper">
+    <header class="site-header attendee-header">
+        <div class="header-content">
+            <div class="header-top">
+                <a href="/attendee" class="back-link">← Back to Events</a>
+                <span class="role-badge attendee-badge">Attendee</span>
+            </div>
+            <h1 class="page-title">Attendee Event Page</h1>
+        </div>
+    </header>
+
+    <main class="main-content">
+
+        <!-- Event Details -->
+        <section class="event-detail-section">
+            <h2 class="event-detail-title"><%= event.title %></h2>
+            <% if (event.event_date) { %>
+                <p class="event-detail-date">📅 <%= event.event_date %></p>
+            <% } %>
+            <% if (event.description) { %>
+                <p class="event-detail-desc"><%= event.description %></p>
+            <% } %>
+
+            <div class="ticket-availability">
+                <div class="ticket-type">
+                    <span class="ticket-label">Full-Price Ticket</span>
+                    <span class="ticket-price">£<%= event.full_price_amount.toFixed(2) %></span>
+                    <span class="ticket-avail <%= availableFull === 0 ? 'sold-out' : '' %>">
+                        <%= availableFull > 0 ? availableFull + ' available' : 'Sold out' %>
+                    </span>
+                </div>
+                <div class="ticket-type">
+                    <span class="ticket-label">Concession Ticket</span>
+                    <span class="ticket-price">£<%= event.concession_amount.toFixed(2) %></span>
+                    <span class="ticket-avail <%= availableConcession === 0 ? 'sold-out' : '' %>">
+                        <%= availableConcession > 0 ? availableConcession + ' available' : 'Sold out' %>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Messages -->
+        <% if (bookingSuccess) { %>
+            <div class="alert alert-success">✅ <%= bookingSuccess %></div>
+        <% } %>
+        <% if (bookingError) { %>
+            <div class="alert alert-error">⚠️ <%= bookingError %></div>
+        <% } %>
+
+        <!-- Booking Form -->
+        <% if (availableFull > 0 || availableConcession > 0) { %>
+        <section class="booking-section">
+            <h3 class="booking-heading">Book Tickets</h3>
+
+            <form action="/attendee/event/<%= event.event_id %>/book" method="POST" class="event-form booking-form" novalidate>
+
+                <div class="form-group">
+                    <label for="attendee_name">Your Name <span class="required">*</span></label>
+                    <input
+                        type="text"
+                        id="attendee_name"
+                        name="attendee_name"
+                        placeholder="Enter your full name"
+                        required
+                        maxlength="150"
+                    />
+                </div>
+
+                <div class="ticket-row">
+                    <% if (availableFull > 0) { %>
+                    <div class="form-group">
+                        <label for="full_price_qty">Full-Price Tickets (£<%= event.full_price_amount.toFixed(2) %> each)</label>
+                        <input
+                            type="number"
+                            id="full_price_qty"
+                            name="full_price_qty"
+                            value="0"
+                            min="0"
+                            max="<%= availableFull %>"
+                            step="1"
+                        />
+                        <small><%= availableFull %> available</small>
+                    </div>
+                    <% } else { %>
+                    <div class="form-group">
+                        <label>Full-Price Tickets</label>
+                        <input type="hidden" name="full_price_qty" value="0" />
+                        <p class="sold-out-label">Sold out</p>
+                    </div>
+                    <% } %>
+
+                    <% if (availableConcession > 0) { %>
+                    <div class="form-group">
+                        <label for="concession_qty">Concession Tickets (£<%= event.concession_amount.toFixed(2) %> each)</label>
+                        <input
+                            type="number"
+                            id="concession_qty"
+                            name="concession_qty"
+                            value="0"
+                            min="0"
+                            max="<%= availableConcession %>"
+                            step="1"
+                        />
+                        <small><%= availableConcession %> available</small>
+                    </div>
+                    <% } else { %>
+                    <div class="form-group">
+                        <label>Concession Tickets</label>
+                        <input type="hidden" name="concession_qty" value="0" />
+                        <p class="sold-out-label">Sold out</p>
+                    </div>
+                    <% } %>
+                </div>
+
+                <div class="form-actions">
+                    <a href="/attendee" class="btn btn-secondary">← Back</a>
+                    <button type="submit" class="btn btn-primary">🎫 Book Now</button>
+                </div>
+            </form>
+        </section>
+        <% } else { %>
+            <div class="alert alert-info">This event is fully booked.</div>
+            <div class="form-actions">
+                <a href="/attendee" class="btn btn-secondary">← Back to Events</a>
+            </div>
+        <% } %>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Event Manager &copy; 2026</p>
+    </footer>
+</div>
+
+<script>
+document.querySelector('form') && document.querySelector('form').addEventListener('submit', function(e) {
+    const name = document.getElementById('attendee_name') ? document.getElementById('attendee_name').value.trim() : '';
+    const fullQty = parseInt(document.getElementById('full_price_qty') ? document.getElementById('full_price_qty').value : 0) || 0;
+    const concQty = parseInt(document.getElementById('concession_qty') ? document.getElementById('concession_qty').value : 0) || 0;
+    if (!name) {
+        e.preventDefault();
+        alert('Please enter your name.');
+        return;
+    }
+    if (fullQty + concQty === 0) {
+        e.preventDefault();
+        alert('Please select at least one ticket.');
+    }
+});
+</script>
+</body>
+</html>
