@@ -1,0 +1,45 @@
+<%- include('../partials/header', { title: 'Users' }) %>
+    <header class="site-header">
+        <div class="header-content">
+            <div class="header-top">
+                <a href="/" class="back-link">← Home</a>
+                <span class="role-badge organiser-badge">Admin</span>
+            </div>
+            <h1 class="page-title">Users</h1>
+            <p class="page-subtitle">All registered user accounts.</p>
+        </div>
+        <div class="header-actions">
+            <a href="/users/add" class="btn btn-primary">+ Add User</a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <% if (users.length === 0) { %>
+            <p class="empty-state">No users registered yet.</p>
+        <% } else { %>
+            <div class="events-table-wrap">
+                <table class="events-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Created</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <% users.forEach(function(user) { %>
+                        <tr>
+                            <td><%= user.user_id %></td>
+                            <td><strong><%= user.user_name %></strong></td>
+                            <td><%= user.email || '–' %></td>
+                            <td><%= user.created_at ? user.created_at.slice(0,16) : '–' %></td>
+                        </tr>
+                    <% }); %>
+                    </tbody>
+                </table>
+                <p class="user-count"><%= users.length %> user(s) total</p>
+            </div>
+        <% } %>
+    </main>
+<%- include('../partials/footer') %>

@@ -71,6 +71,9 @@ app.use('/organiser', organiserRoutes);
 const attendeeRoutes = require('./routes/attendee');
 app.use('/attendee', attendeeRoutes);
 
+const userRoutes = require('./routes/users');
+app.use('/users', userRoutes);
+
 // Generic error handler
 app.use((err, req, res, next) => {
     console.error(err.stack);

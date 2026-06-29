@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Organiser Home | Event Manager</title>
-    <link rel="stylesheet" href="/main.css">
-</head>
-<body>
-<div class="page-wrapper">
+<%- include('partials/header', { title: 'Organiser Home' }) %>
     <header class="site-header organiser-header">
         <div class="header-content">
             <div class="header-top">
@@ -27,6 +18,7 @@
         </div>
         <div class="header-actions">
             <a href="/organiser/settings" class="btn btn-secondary">⚙️ Site Settings</a>
+            <a href="/users" class="btn btn-secondary">👥 Users</a>
             <form action="/organiser/create-event" method="POST" style="display:inline;">
                 <button type="submit" class="btn btn-primary">+ Create New Event</button>
             </form>
@@ -146,9 +138,4 @@
         </section>
     </main>
 
-    <footer class="site-footer">
-        <p>Event Manager &copy; 2026</p>
-    </footer>
-</div>
-</body>
-</html>
+<%- include('partials/footer') %>

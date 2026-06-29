@@ -1,18 +1,6 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Error | Event Manager</title>
-    <link rel="stylesheet" href="/main.css">
-</head>
-<body>
-<div class="page-wrapper center-content">
+<%- include('partials/header', { title: 'Error', wrapperClass: 'center-content' }) %>
     <div class="error-box">
         <h1>⚠️ Something went wrong</h1>
         <p><%= message || 'An unexpected error occurred.' %></p>
         <a href="/" class="btn btn-primary">← Back to Home</a>
-    </div>
-</div>
-</body>
-</html>
+<%- include('partials/footer') %>

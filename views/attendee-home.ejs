@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Events | <%= settings.site_name %></title>
-    <link rel="stylesheet" href="/main.css">
-</head>
-<body>
-<div class="page-wrapper">
+<%- include('partials/header', { title: 'Events' }) %>
     <header class="site-header attendee-header">
         <div class="header-content">
             <div class="header-top">
@@ -54,9 +45,4 @@
         </section>
     </main>
 
-    <footer class="site-footer">
-        <p><%= settings.site_name %> &copy; 2026</p>
-    </footer>
-</div>
-</body>
-</html>
+<%- include('partials/footer', { footerText: settings.site_name + ' &copy; 2026' }) %>

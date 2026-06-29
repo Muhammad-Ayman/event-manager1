@@ -459,3 +459,13 @@ body {
     font-weight: 600;
     color: var(--text-muted);
 }
+
+/* ---------- Users Page ---------- */
+.user-count {
+    padding: 0.75rem 1rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    text-align: right;
+}

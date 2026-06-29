@@ -1,5 +1,5 @@
 /**
- * routes/organiser.js
+ * routes/organiser/index.js
  * Handles all organiser-facing routes.
  * All routes are protected by the requireLogin middleware —
  * unauthenticated requests are redirected to /auth/login.
@@ -7,9 +7,8 @@
 
 const express = require('express');
 const router = express.Router();
-const { requireLogin } = require('./middleware');
+const { requireLogin } = require('../middleware');
 
-// Apply auth guard to every organiser route
 router.use(requireLogin);
 
 /**
@@ -24,7 +23,6 @@ router.get('/', (req, res, next) => {
     global.db.get(settingsQuery, function(err, settings) {
         if (err) return next(err);
 
-        // Query: Published events with booking totals
         const publishedQuery = `
             SELECT e.*,
                 COALESCE(SUM(b.full_price_qty), 0) AS booked_full,
@@ -39,7 +37,6 @@ router.get('/', (req, res, next) => {
         global.db.all(publishedQuery, function(err, publishedEvents) {
             if (err) return next(err);
 
-            // Query: Draft events with booking totals
             const draftQuery = `
                 SELECT e.*,
                     COALESCE(SUM(b.full_price_qty), 0) AS booked_full,
@@ -89,7 +86,6 @@ router.post('/settings', (req, res, next) => {
         });
     }
 
-    // Query: Update settings record
     const query = "UPDATE settings SET site_name = ?, site_description = ? WHERE setting_id = 1";
     global.db.run(query, [site_name.trim(), site_description.trim()], function(err) {
         if (err) return next(err);
@@ -104,7 +100,6 @@ router.post('/settings', (req, res, next) => {
  * @output  Redirects to /organiser/edit/:id
  */
 router.post('/create-event', (req, res, next) => {
-    // Query: Insert default draft event
     const query = `
         INSERT INTO events (title, description, event_date, full_price_tickets, full_price_amount,
             concession_tickets, concession_amount, status, created_at, last_modified)
@@ -124,7 +119,6 @@ router.post('/create-event', (req, res, next) => {
  */
 router.get('/edit/:id', (req, res, next) => {
     const eventId = parseInt(req.params.id);
-    // Query: Get event by ID
     global.db.get("SELECT * FROM events WHERE event_id = ?", [eventId], function(err, event) {
         if (err) return next(err);
         if (!event) return next(new Error('Event not found.'));
@@ -148,7 +142,6 @@ router.post('/edit/:id', (req, res, next) => {
         });
     }
 
-    // Query: Update event and bump last_modified
     const query = `
         UPDATE events SET title=?, description=?, event_date=?,
             full_price_tickets=?, full_price_amount=?,
@@ -176,7 +169,6 @@ router.post('/edit/:id', (req, res, next) => {
  */
 router.post('/publish/:id', (req, res, next) => {
     const eventId = parseInt(req.params.id);
-    // Query: Set status to published and record timestamp
     const query = "UPDATE events SET status='published', published_at=CURRENT_TIMESTAMP WHERE event_id=? AND status='draft'";
     global.db.run(query, [eventId], function(err) {
         if (err) return next(err);
@@ -192,7 +184,6 @@ router.post('/publish/:id', (req, res, next) => {
  */
 router.post('/delete/:id', (req, res, next) => {
     const eventId = parseInt(req.params.id);
-    // Query: Delete event; bookings removed automatically via ON DELETE CASCADE
     global.db.run("DELETE FROM events WHERE event_id=?", [eventId], function(err) {
         if (err) return next(err);
         res.redirect('/organiser');

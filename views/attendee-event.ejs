@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><%= event.title %> | Event Manager</title>
-    <link rel="stylesheet" href="/main.css">
-</head>
-<body>
-<div class="page-wrapper">
+<%- include('partials/header', { title: event.title }) %>
     <header class="site-header attendee-header">
         <div class="header-content">
             <div class="header-top">
@@ -136,11 +127,6 @@
 
     </main>
 
-    <footer class="site-footer">
-        <p>Event Manager &copy; 2026</p>
-    </footer>
-</div>
-
 <script>
 document.querySelector('form') && document.querySelector('form').addEventListener('submit', function(e) {
     const name = document.getElementById('attendee_name') ? document.getElementById('attendee_name').value.trim() : '';
@@ -157,5 +143,4 @@ document.querySelector('form') && document.querySelector('form').addEventListene
     }
 });
 </script>
-</body>
-</html>
+<%- include('partials/footer') %>

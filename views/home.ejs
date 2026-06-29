@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Event Manager – Home</title>
-    <link rel="stylesheet" href="/main.css">
-</head>
-<body>
-<div class="page-wrapper">
+<%- include('partials/header', { title: 'Home' }) %>
     <header class="site-header home-header">
         <div class="header-content">
             <div class="logo-area">
@@ -35,9 +26,4 @@
         </div>
     </main>
 
-    <footer class="site-footer">
-        <p>Event Manager &copy; 2026</p>
-    </footer>
-</div>
-</body>
-</html>
+<%- include('partials/footer') %>

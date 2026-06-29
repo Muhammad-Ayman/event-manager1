@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site Settings | Event Manager</title>
-    <link rel="stylesheet" href="/main.css">
-</head>
-<body>
-<div class="page-wrapper">
+<%- include('partials/header', { title: 'Site Settings' }) %>
     <header class="site-header organiser-header">
         <div class="header-content">
             <div class="header-top">
@@ -59,13 +50,7 @@
         </form>
     </main>
 
-    <footer class="site-footer">
-        <p>Event Manager &copy; 2026</p>
-    </footer>
-</div>
-
 <script>
-// Client-side validation
 document.querySelector('form').addEventListener('submit', function(e) {
     const name = document.getElementById('site_name').value.trim();
     const desc = document.getElementById('site_description').value.trim();
@@ -75,5 +60,4 @@ document.querySelector('form').addEventListener('submit', function(e) {
     }
 });
 </script>
-</body>
-</html>
+<%- include('partials/footer') %>

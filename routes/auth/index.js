@@ -1,5 +1,5 @@
 /**
- * routes/auth.js
+ * routes/auth/index.js
  * Handles organiser authentication: login, register, logout.
  * Uses Node's built-in crypto module (SHA-256) for password hashing.
  * Sessions managed via express-session.
@@ -46,7 +46,6 @@ router.post('/login', (req, res, next) => {
 
     const hashed = hashPassword(password);
 
-    // Query: Find user by email and matching password hash
     const query = "SELECT * FROM users WHERE email = ? AND password_hash = ?";
     global.db.get(query, [email.trim().toLowerCase(), hashed], function(err, user) {
         if (err) return next(err);
@@ -55,7 +54,6 @@ router.post('/login', (req, res, next) => {
             return res.render('auth-login', { error: 'Invalid email or password.' });
         }
 
-        // Store user info in session
         req.session.userId = user.user_id;
         req.session.userName = user.user_name;
 
@@ -86,7 +84,6 @@ router.get('/register', (req, res) => {
 router.post('/register', (req, res, next) => {
     const { user_name, email, password, confirm_password } = req.body;
 
-    // Validation
     if (!user_name || !email || !password || !confirm_password) {
         return res.render('auth-register', { error: 'All fields are required.' });
     }
@@ -100,7 +97,6 @@ router.post('/register', (req, res, next) => {
     const normalizedEmail = email.trim().toLowerCase();
     const hashed = hashPassword(password);
 
-    // Query: Check if email already in use
     const checkQuery = "SELECT user_id FROM users WHERE email = ?";
     global.db.get(checkQuery, [normalizedEmail], function(err, existing) {
         if (err) return next(err);
@@ -109,12 +105,10 @@ router.post('/register', (req, res, next) => {
             return res.render('auth-register', { error: 'An account with that email already exists.' });
         }
 
-        // Query: Insert new user record
         const insertQuery = "INSERT INTO users (user_name, email, password_hash) VALUES (?, ?, ?)";
         global.db.run(insertQuery, [user_name.trim(), normalizedEmail, hashed], function(err) {
             if (err) return next(err);
 
-            // Log the new user in immediately
             req.session.userId = this.lastID;
             req.session.userName = user_name.trim();
 
